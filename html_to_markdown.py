@@ -6,6 +6,10 @@ TODO:
     - strip '-' and ' '
 - remove spaces from folder name
 -------------------------------------
+Becaues the second part of the problem isn't available using the URL 
+(has to be unlocked through logging in and submitting a correct answer)
+this program accepts the HTML of the page for markdown conversion. 
+
 To Run: 
     - Get HTML of Problem's Page, regardless of browser the steps 
     for this should remain relatively the same
@@ -22,9 +26,40 @@ from markdownify import markdownify
 import glob
 import logging
 import re
+import requests
+
+# Configuration -----------------------------------------------------
+url = "https://adventofcode.com/2026/day/1"
+
+# Global Configs ----------------------------------------------------
+logging.basicConfig(level=logging.DEBUG)
+padding_size_large = 100
+padding_size_medium = 45
+padding_char = '-'
+
+# Functions ---------------------------------------------------------
+s = url.split("/")
+day = s[-1]
+year = s[-3]
+logging.debug(f"{year=}, {day=}")
 
 
-# Configuration ------------------------------------------------------
+def get_website(url):
+    response = requests.get(url)
+
+    # Check if the request succeeded (status code 200)
+    if response.status_code == 200:
+        html_content = response.text  # Decoded string content
+        logging.debug(html_content)
+        return html_content
+    else:
+        print(f"Failed to retrieve page: {response.status_code}")
+
+get_website(url) 
+
+quit()
+
+# Configuration OLD ------------------------------------------------------
 year_sub_folder = '2023' + os.sep # leave variable empty if repository is for the year or this script is already in that sub-folder
 day = '1'
 
@@ -32,6 +67,7 @@ file_path = os.path.dirname(os.path.abspath(__file__)) + os.sep
 input_file_path = file_path + 'html.txt'
 output_file = 'README_temp.md'
 
+# Functions OLD ----------------------------------------------------
 def re_list_dir(folder_path='.', pattern=r'.*'):
     file_list = []
     pattern_regex = re.compile(pattern)
